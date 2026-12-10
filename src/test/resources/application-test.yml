@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:payments-test;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    hikari:
+      maximum-pool-size: 20
+
+app:
+  security:
+    # Test-only values.
+    encryption-key: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+    channel-tokens:
+      APP: test-token-app
+      WEB: test-token-web
+      CORRESPONSAL: test-token-corresponsal
+      DEBITO: test-token-debito
