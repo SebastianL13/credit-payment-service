@@ -12,41 +12,41 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "creditos")
+@Table(name = "credits")
 public class Credit {
 
     private static final BigDecimal ZERO = new BigDecimal("0.00");
 
     @Id
-    @Column(name = "numero_credito")
+    @Column(name = "credit_number")
     private String creditNumber;
 
-    @Column(name = "documento_cliente", nullable = false)
+    @Column(name = "customer_document", nullable = false)
     private String customerDocument;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "estado", nullable = false)
+    @Column(name = "status", nullable = false)
     private CreditStatus status;
 
-    @Column(name = "saldo_capital", nullable = false)
+    @Column(name = "principal_balance", nullable = false)
     private BigDecimal principalBalance;
 
-    @Column(name = "capital_cuota_pendiente", nullable = false)
+    @Column(name = "pending_installment_principal", nullable = false)
     private BigDecimal pendingInstallmentPrincipal;
 
-    @Column(name = "interes_corriente_pendiente", nullable = false)
+    @Column(name = "pending_current_interest", nullable = false)
     private BigDecimal pendingCurrentInterest;
 
-    @Column(name = "interes_mora_pendiente", nullable = false)
+    @Column(name = "pending_late_interest", nullable = false)
     private BigDecimal pendingLateInterest;
 
-    @Column(name = "seguro_pendiente", nullable = false)
+    @Column(name = "pending_insurance", nullable = false)
     private BigDecimal pendingInsurance;
 
-    @Column(name = "cuota_mensual", nullable = false)
+    @Column(name = "monthly_installment", nullable = false)
     private BigDecimal monthlyInstallment;
 
-    @Column(name = "plazo_restante_meses", nullable = false)
+    @Column(name = "remaining_months", nullable = false)
     private int remainingMonths;
 
     protected Credit() {

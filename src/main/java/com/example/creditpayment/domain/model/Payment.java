@@ -16,46 +16,46 @@ import java.util.List;
 import java.util.UUID;
 
 @Entity
-@Table(name = "pagos")
+@Table(name = "payments")
 public class Payment {
 
     @Id
     private UUID id;
 
-    @Column(name = "numero_credito", nullable = false)
+    @Column(name = "credit_number", nullable = false)
     private String creditNumber;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "canal", nullable = false)
+    @Column(name = "channel", nullable = false)
     private Channel channel;
 
-    @Column(name = "referencia_canal", nullable = false)
+    @Column(name = "channel_reference", nullable = false)
     private String channelReference;
 
-    @Column(name = "valor", nullable = false)
+    @Column(name = "amount", nullable = false)
     private BigDecimal amount;
 
-    @Column(name = "cuenta_origen_cifrada", nullable = false)
+    @Column(name = "source_account_encrypted", nullable = false)
     private String encryptedSourceAccount;
 
-    @Column(name = "cuenta_origen_ultimos4", nullable = false)
+    @Column(name = "source_account_last4", nullable = false)
     private String sourceAccountLast4;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "tipo_abono")
+    @Column(name = "extra_payment_type")
     private ExtraPaymentType extraPaymentType;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "estado_credito", nullable = false)
+    @Column(name = "credit_status", nullable = false)
     private CreditStatus creditStatusAfter;
 
-    @Column(name = "saldo_total", nullable = false)
+    @Column(name = "total_balance", nullable = false)
     private BigDecimal totalBalanceAfter;
 
-    @Column(name = "valor_exigible", nullable = false)
+    @Column(name = "due_amount", nullable = false)
     private BigDecimal dueAmountAfter;
 
-    @Column(name = "creado_en", nullable = false)
+    @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
     @OneToMany(mappedBy = "payment", cascade = CascadeType.ALL)

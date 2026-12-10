@@ -14,7 +14,7 @@ import jakarta.persistence.Table;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "aplicaciones_pago")
+@Table(name = "payment_applications")
 public class PaymentApplication {
 
     @Id
@@ -22,14 +22,14 @@ public class PaymentApplication {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "pago_id")
+    @JoinColumn(name = "payment_id")
     private Payment payment;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "concepto", nullable = false)
+    @Column(name = "concept", nullable = false)
     private PaymentConcept concept;
 
-    @Column(name = "valor", nullable = false)
+    @Column(name = "amount", nullable = false)
     private BigDecimal amount;
 
     protected PaymentApplication() {
