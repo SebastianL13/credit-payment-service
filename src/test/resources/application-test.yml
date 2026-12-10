@@ -5,6 +5,12 @@ spring:
       maximum-pool-size: 20
 
 app:
+  ledger:
+    dispatcher-enabled: false
+    maintenance-window-enabled: false
+    base-backoff-ms: 1
+    max-backoff-ms: 5
+    request-timeout-ms: 500
   security:
     # Test-only values.
     encryption-key: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=

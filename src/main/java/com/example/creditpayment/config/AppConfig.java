@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-@EnableConfigurationProperties(SecurityProperties.class)
+@EnableConfigurationProperties({SecurityProperties.class, LedgerProperties.class})
 public class AppConfig {
 
     /** Business day boundary for the bank (Colombia, UTC-5, no DST). */
